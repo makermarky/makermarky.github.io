@@ -1,0 +1,230 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Serif+Display:ital@0;1&display=swap');
+
+.ef-wrap { font-family: 'Space Mono', monospace; background: #888888; color: #f0f0f0; position: relative; }
+.ef-top-strip { background: #111111; padding: 10px 32px; display: flex; justify-content: space-between; align-items: center; }
+.ef-strip-brand { font-size: 9px; letter-spacing: 0.35em; color: #aaaaaa; text-transform: uppercase; }
+.ef-strip-tag { font-size: 9px; letter-spacing: 0.2em; color: #777777; text-transform: uppercase; }
+.ef-inner { max-width: 900px; margin: 0 auto; padding: 36px 32px 52px; }
+
+.ef-header { margin-bottom: 36px; border-bottom: 1.5px solid #f0f0f0; padding-bottom: 20px; }
+.ef-supertag { font-size: 9px; letter-spacing: 0.35em; color: #dddddd; text-transform: uppercase; margin-bottom: 10px; }
+.ef-name { font-family: 'DM Serif Display', serif; font-size: clamp(32px, 6vw, 56px); color: #ffffff; line-height: 1; letter-spacing: -0.02em; }
+.ef-name span { color: #d4a853; }
+.ef-tagline { font-size: 10px; letter-spacing: 0.2em; color: #dddddd; margin-top: 10px; text-transform: uppercase; }
+
+.ef-nav { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 36px; }
+.ef-tab { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: #ffffff; background: #666666; border: none; padding: 10px 18px; cursor: pointer; transition: background 0.2s, color 0.2s; }
+.ef-tab:hover { background: #555555; }
+.ef-tab.active { background: #111111; color: #d4a853; }
+
+.ef-panel { display: none; }
+.ef-panel.active { display: block; }
+
+.ef-label { font-size: 9px; letter-spacing: 0.35em; color: #dddddd; text-transform: uppercase; margin-bottom: 20px; }
+.ef-label-sm { font-size: 9px; letter-spacing: 0.35em; color: #dddddd; text-transform: uppercase; margin-bottom: 12px; margin-top: 28px; }
+.ef-label-sm:first-child { margin-top: 0; }
+
+.ef-core { border-left: 2px solid #d4a853; padding: 14px 20px; margin-bottom: 36px; }
+.ef-core-text { font-family: 'DM Serif Display', serif; font-size: 17px; color: #ffffff; font-style: italic; line-height: 1.7; }
+.ef-core-text p { margin-bottom: 1rem; }
+.ef-core-text p:last-child { margin-bottom: 0; }
+
+.ef-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid #666666; margin-bottom: 36px; }
+.ef-cell { padding: 16px 18px; border-right: 1px solid #666666; background: #777777; }
+.ef-cell:last-child { border-right: none; }
+.ef-cell-q { font-size: 9px; letter-spacing: 0.25em; color: #dddddd; text-transform: uppercase; margin-bottom: 8px; }
+.ef-cell-a { font-family: 'DM Serif Display', serif; font-size: 14px; color: #ffffff; line-height: 1.5; font-style: italic; }
+
+.ef-socials { border: 1px solid #666666; margin-bottom: 36px; }
+.ef-social-item { padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #777777; background: #777777; transition: background 0.2s; }
+.ef-social-item:last-child { border-bottom: none; }
+.ef-social-item:hover { background: #6a6a6a; }
+.ef-social-name { font-family: 'DM Serif Display', serif; font-size: 14px; color: #ffffff; }
+.ef-social-handle { font-size: 9px; letter-spacing: 0.15em; color: #d4a853; }
+
+.ef-subnav-label { font-size: 9px; letter-spacing: 0.35em; color: #dddddd; text-transform: uppercase; margin-bottom: 12px; }
+.ef-subnav { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 28px; }
+.ef-subtab { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: #ffffff; background: #666666; border: none; padding: 9px 14px; cursor: pointer; transition: background 0.2s, color 0.2s; }
+.ef-subtab:hover { background: #555555; }
+.ef-subtab.active { background: #111111; color: #4a6e9a; }
+.ef-subpanel { display: none; }
+.ef-subpanel.active { display: block; }
+
+.ef-list { display: flex; flex-direction: column; gap: 0; border: 1px solid #666666; margin-bottom: 20px; }
+.ef-list-item { padding: 16px 20px; display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 1rem; border-bottom: 1px solid #6e6e6e; background: #777777; transition: background 0.2s; }
+.ef-list-item:last-child { border-bottom: none; }
+.ef-list-item:hover { background: #6a6a6a; }
+.ef-list-title { font-family: 'DM Serif Display', serif; font-size: 15px; color: #ffffff; margin-bottom: 4px; }
+.ef-list-desc { font-size: 10px; color: #dddddd; line-height: 1.7; }
+.ef-list-year { font-size: 9px; letter-spacing: 0.15em; color: #dddddd; white-space: nowrap; padding-top: 3px; text-align: right; line-height: 1.8; }
+
+.ef-badge { font-size: 8px; letter-spacing: 0.2em; padding: 3px 9px; display: inline-block; margin-top: 8px; font-weight: 700; }
+.ef-badge-gold { background: #d4a853; color: #ffffff; }
+.ef-badge-blue { background: #4a6e9a; color: #ffffff; }
+.ef-badge-neutral { background: #555555; color: #ffffff; }
+
+.ef-placeholder { border: 1px solid #666666; padding: 32px; text-align: center; margin-bottom: 36px; background: #777777; }
+.ef-placeholder-text { font-size: 10px; letter-spacing: 0.2em; color: #dddddd; text-transform: uppercase; }
+
+.ef-footer { border-top: 1px solid #666666; padding-top: 16px; display: flex; justify-content: space-between; font-size: 9px; letter-spacing: 0.2em; color: #dddddd; text-transform: uppercase; }
+</style>
+
+<div class="ef-wrap">
+  <div class="ef-top-strip">
+    <span class="ef-strip-brand">Mark Nunez — Work in Progress</span>
+    <span class="ef-strip-tag">2026</span>
+  </div>
+
+  <div class="ef-inner">
+    <header class="ef-header">
+      <div class="ef-supertag">// The First Part</div>
+      <div class="ef-name">Mark — <span>Path & Progress</span></div>
+      <div class="ef-tagline">Storyteller</div>
+    </header>
+
+    <nav class="ef-nav">
+      <button class="ef-tab active" onclick="efTab('information', this)">Information</button>
+      <button class="ef-tab" onclick="efTab('timeline', this)">Timeline</button>
+      <button class="ef-tab" onclick="efTab('projects', this)">Projects</button>
+    </nav>
+
+    <div class="ef-panel active" id="ef-information">
+      <div class="ef-label">// Who I am</div>
+      <div class="ef-core">
+        <div class="ef-core-text">
+          <p>I spent the beginning of my professional life learning the rules of survival. In the quiet moments that came between each problem needing solution, I built worlds in my head and dreamed of futures that probably would never exist.</p>
+          <p>Starting again at my age, it's not a simple feat. Advocating for a better future means not being afraid of my own voice. I will make progress.</p>
+        </div>
+      </div>
+
+      <div class="ef-label">// What I operate on</div>
+      <div class="ef-grid-3">
+        <div class="ef-cell">
+          <div class="ef-cell-q">Medium</div>
+          <div class="ef-cell-a">Flash fiction & lyric prose</div>
+        </div>
+        <div class="ef-cell">
+          <div class="ef-cell-q">Process</div>
+          <div class="ef-cell-a">Music, memory, observed detail</div>
+        </div>
+        <div class="ef-cell">
+          <div class="ef-cell-q">Direction</div>
+          <div class="ef-cell-a">Toward something. Building it as I go.</div>
+        </div>
+      </div>
+
+      <div class="ef-label">// Socials</div>
+      <div class="ef-socials">
+        <div class="ef-social-item">
+          <span class="ef-social-name">Coming soon</span>
+          <span class="ef-social-handle">— — —</span>
+        </div>
+      </div>
+
+      <div class="ef-subnav-label">// Academic & Experience</div>
+      <nav class="ef-subnav">
+        <button class="ef-subtab active" onclick="efSub('coursework', this)">Coursework / Experience</button>
+        <button class="ef-subtab" onclick="efSub('education', this)">Education</button>
+      </nav>
+
+      <div class="ef-subpanel active" id="ef-coursework">
+        <div class="ef-label-sm">// Coursework</div>
+        <div class="ef-list">
+          <div class="ef-list-item">
+            <div>
+              <div class="ef-list-title">Modern & Contemporary American Poetry</div>
+              <div class="ef-list-desc">University of Pennsylvania</div>
+              <span class="ef-badge ef-badge-blue">Coursera · Certificate</span>
+            </div>
+            <div class="ef-list-year"></div>
+          </div>
+          <div class="ef-list-item">
+            <div>
+              <div class="ef-list-title">The Modern World, Part One</div>
+              <div class="ef-list-desc">Global History from 1760 to 1910 · University of Virginia</div>
+              <span class="ef-badge ef-badge-blue">Coursera · Certificate</span>
+            </div>
+            <div class="ef-list-year"></div>
+          </div>
+        </div>
+
+        <div class="ef-label-sm">// Student Involvement</div>
+        <div class="ef-list">
+          <div class="ef-list-item">
+            <div>
+              <div class="ef-list-title">American Marketing Association</div>
+              <div class="ef-list-desc">Western Governors University Student Chapter</div>
+              <span class="ef-badge ef-badge-gold">Member</span>
+            </div>
+            <div class="ef-list-year">June 2025 —<br>Current</div>
+          </div>
+          <div class="ef-list-item">
+            <div>
+              <div class="ef-list-title">National Society of Leadership and Success</div>
+              <div class="ef-list-desc">Western Governors University Chapter</div>
+              <span class="ef-badge ef-badge-gold">Member</span>
+            </div>
+            <div class="ef-list-year">April 2026 —<br>Current</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ef-subpanel" id="ef-education">
+        <div class="ef-list">
+          <div class="ef-list-item">
+            <div>
+              <div class="ef-list-title">B.S. in Communications</div>
+              <div class="ef-list-desc">Western Governors University</div>
+              <span class="ef-badge ef-badge-gold">In Progress</span>
+            </div>
+            <div class="ef-list-year">June 2025 —<br>Nov 2026</div>
+          </div>
+          <div class="ef-list-item">
+            <div>
+              <div class="ef-list-title">M.S. in Management and Leadership</div>
+              <div class="ef-list-desc">Western Governors University</div>
+              <span class="ef-badge ef-badge-neutral">Upcoming</span>
+            </div>
+            <div class="ef-list-year">Nov 2026 —<br>June 2027</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ef-panel" id="ef-timeline">
+      <div class="ef-label">// Timeline</div>
+      <div class="ef-placeholder">
+        <div class="ef-placeholder-text">Content coming soon</div>
+      </div>
+    </div>
+
+    <div class="ef-panel" id="ef-projects">
+      <div class="ef-label">// Projects</div>
+      <div class="ef-placeholder">
+        <div class="ef-placeholder-text">Content coming soon</div>
+      </div>
+    </div>
+
+    <footer class="ef-footer">
+      <span>Mark Nunez · Personal Site · 2026</span>
+      <span>Signal received.</span>
+    </footer>
+  </div>
+</div>
+
+<script>
+function efTab(id, btn) {
+  document.querySelectorAll('.ef-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.ef-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('ef-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+function efSub(id, btn) {
+  document.querySelectorAll('.ef-subpanel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.ef-subtab').forEach(b => b.classList.remove('active'));
+  document.getElementById('ef-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
